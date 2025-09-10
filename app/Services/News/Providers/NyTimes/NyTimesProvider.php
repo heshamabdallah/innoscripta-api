@@ -9,7 +9,7 @@ use App\Services\News\Providers\NyTimes\Adapters\FetchAdapter;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 
-// @see: https://developer.nytimes.com/docs
+// @see: https://developer.nytimes.com/apis
 class NyTimesProvider implements NewsProviderInterface
 {
     /**
