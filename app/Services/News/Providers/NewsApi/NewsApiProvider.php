@@ -9,6 +9,7 @@ use App\Services\News\Providers\NewsApi\Adapters\FetchAdapter;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 
+// @see: https://newsapi.org/docs
 class NewsApiProvider implements NewsProviderInterface
 {
     /**
