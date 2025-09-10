@@ -20,7 +20,8 @@ class ProcessNewsProviderFetch implements ShouldQueue
      */
     public function __construct(private NewsProviderInterface $provider)
     {
-        //
+        // Run the job on the 'news' queue to separate it from other jobs
+        $this->onQueue('news');
     }
 
     /**
