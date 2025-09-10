@@ -17,6 +17,7 @@ class NewsProvidersSeeder extends Seeder
     {
         $providers = [
             ['name' => 'News API', 'code' => ProviderCode::NEWS_API],
+            ['name' => 'New York Times', 'code' => ProviderCode::NY_TIMES],
         ];
 
         NewsProvider::upsert($providers, ['code']);
