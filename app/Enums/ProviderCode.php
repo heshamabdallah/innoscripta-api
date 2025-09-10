@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum ProviderName: string
+enum ProviderCode: string
 {
     case NEWS_API = 'newsapi';
 }
