@@ -59,9 +59,12 @@ class NyTimesProvider implements NewsProviderInterface
      * Fetch news articles from the provider.
      *
      * @return \App\Services\News\Contracts\NewsFetchResponseInterface
+     *
+     * @api: https://developer.nytimes.com/docs/articlesearch-product/1/overview
      */
     public function fetch(): NewsFetchResponseInterface
     {
+        // The Article Search API returns a max of 10 results at a time.
         $response = $this->http()->get('/search/v2/articlesearch.json', [
             // TODO: handle filters dynamically
             'q' => 'election',
