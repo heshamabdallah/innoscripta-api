@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Services\News\Providers\NewsApi;
+namespace App\Services\News\Providers\NewsApiOrg;
 
 use App\Enums\ProviderCode;
 use App\Services\News\Contracts\NewsFetchResponseInterface;
 use App\Services\News\Contracts\NewsProviderInterface;
-use App\Services\News\Providers\NewsApi\Adapters\FetchAdapter;
+use App\Services\News\Providers\NewsApiOrg\Adapters\FetchAdapter;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 
 // @see: https://newsapi.org/docs
-class NewsApiProvider implements NewsProviderInterface
+class NewsApiOrgProvider implements NewsProviderInterface
 {
     /**
      * The API key for authenticating requests.
@@ -33,8 +33,8 @@ class NewsApiProvider implements NewsProviderInterface
      */
     public function __construct()
     {
-        $this->apiKey = config('news.newsapi.key');
-        $this->baseUrl = config('news.newsapi.base_url');
+        $this->apiKey = config('news.newsapi_org.key');
+        $this->baseUrl = config('news.newsapi_org.base_url');
     }
 
     /**

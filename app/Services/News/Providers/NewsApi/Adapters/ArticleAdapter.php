@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\News\Providers\NewsApi\Adapters;
+namespace App\Services\News\Providers\NewsApiOrg\Adapters;
 
 use App\Services\News\Contracts\NewsArticleInterface;
 use App\Services\News\Contracts\NewsSourceInterface;

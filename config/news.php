@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'newsapi' => [
-        'key' => env('NEWS_API_KEY'),
-        'base_url' => env('NEWS_API_BASE_URL'),
+    'newsapi_org' => [
+        'key' => env('NEWSAPI_ORG_API_KEY'),
+        'base_url' => env('NEWSAPI_ORG_API_BASE_URL'),
     ],
     'nytimes' => [
         'key' => env('NYTIMES_API_KEY'),
