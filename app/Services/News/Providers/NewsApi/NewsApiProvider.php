@@ -55,8 +55,9 @@ class NewsApiProvider implements NewsProviderInterface
     public function fetch(): NewsFetchResponseInterface
     {
         $response = $this->http()->get('/top-headlines', [
+            // TODO: handle filters dynamically
             'country' => 'us',
-            'pageSize' => 10,
+            'pageSize' => 100,
         ]);
 
         return new FetchAdapter($response->json());
