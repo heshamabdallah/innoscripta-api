@@ -16,6 +16,7 @@ class NewsProvidersSeeder extends Seeder
     public function run(): void
     {
         $providers = [
+            ['name' => 'News API AI', 'code' => ProviderCode::NEWSAPI_AI],
             ['name' => 'News API Org', 'code' => ProviderCode::NEWSAPI_ORG],
             ['name' => 'New York Times', 'code' => ProviderCode::NY_TIMES],
         ];
