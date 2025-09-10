@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Enums\ProviderName;
+use App\Enums\ProviderCode;
 use App\Models\NewsProvider;
 use Illuminate\Database\Seeder;
 
@@ -16,7 +16,7 @@ class NewsProvidersSeeder extends Seeder
     public function run(): void
     {
         $providers = [
-            ['name' => 'News API', 'code' => ProviderName::NEWS_API],
+            ['name' => 'News API', 'code' => ProviderCode::NEWS_API],
         ];
 
         NewsProvider::upsert($providers, ['code']);
