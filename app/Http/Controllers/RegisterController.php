@@ -16,6 +16,8 @@ class RegisterController extends Controller
      */
     public function __invoke(RegisterRequest $request): Response
     {
+        /** @var \App\Models\User $user */
+
         $user = User::create([
             ...$request->validated(),
         ]);
