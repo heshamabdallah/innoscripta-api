@@ -56,7 +56,7 @@ return [
 
     'prefix' => env(
         'HORIZON_PREFIX',
-        Str::slug(env('APP_NAME', 'laravel'), '_').'_horizon:'
+        Str::slug(env('APP_NAME', 'laravel'), '_') . '_horizon:'
     ),
 
     /*
@@ -180,9 +180,9 @@ return [
     */
 
     'defaults' => [
-        'supervisor-1' => [
+        'supervisor-news' => [
             'connection' => 'redis',
-            'queue' => ['default'],
+            'queue' => ['news'],
             'balance' => 'auto',
             'autoScalingStrategy' => 'time',
             'maxProcesses' => 1,
@@ -197,7 +197,7 @@ return [
 
     'environments' => [
         'production' => [
-            'supervisor-1' => [
+            'supervisor-news' => [
                 'maxProcesses' => 10,
                 'balanceMaxShift' => 1,
                 'balanceCooldown' => 3,
@@ -205,7 +205,7 @@ return [
         ],
 
         'local' => [
-            'supervisor-1' => [
+            'supervisor-news' => [
                 'maxProcesses' => 3,
             ],
         ],
