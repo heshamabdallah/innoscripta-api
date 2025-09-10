@@ -2,11 +2,11 @@
 
 namespace App\Entities;
 
-use App\Models\Article;
+use App\Models\NewsArticle;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-abstract class Source extends Model
+abstract class NewsSource extends Model
 {
     /**
      * Get articles associated with model.
@@ -15,6 +15,6 @@ abstract class Source extends Model
      */
     public function articles(): HasMany
     {
-        return $this->hasMany(Article::class);
+        return $this->hasMany(NewsArticle::class);
     }
 }

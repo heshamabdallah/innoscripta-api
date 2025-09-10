@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Casts\Jsonable;
-use App\Entities\Article as ArticleEntity;
+use App\Entities\NewsArticle as NewsArticleEntity;
 
-class Article extends ArticleEntity
+class NewsArticle extends NewsArticleEntity
 {
     /**
      * The attributes that are mass assignable.
@@ -13,7 +13,6 @@ class Article extends ArticleEntity
      * @var list<string>
      */
     protected $fillable = [
-        'provider_id',
         'title',
         'summary',
         'content',
@@ -23,6 +22,8 @@ class Article extends ArticleEntity
         'published_at',
         'metadata',
         'is_published',
+        'external_id',
+        'avatar_url',
     ];
 
     /**

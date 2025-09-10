@@ -2,11 +2,11 @@
 
 namespace App\Entities;
 
-use App\Models\Source;
+use App\Models\NewsSource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-abstract class Article extends Model
+abstract class NewsArticle extends Model
 {
     /**
      * Get the source related to the model.
@@ -15,6 +15,6 @@ abstract class Article extends Model
      */
     public function source(): BelongsTo
     {
-        return $this->belongsTo(Source::class);
+        return $this->belongsTo(NewsSource::class);
     }
 }

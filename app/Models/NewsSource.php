@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Entities\Source as SourceEntity;
+use App\Entities\NewsSource as NewsSourceEntity;
 
-class Source extends SourceEntity
+class NewsSource extends NewsSourceEntity
 {
     /**
      * The attributes that are mass assignable.
