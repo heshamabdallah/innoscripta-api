@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -18,6 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(fn(NotFoundHttpException $e) => response()->json([
             'message' => 'The endpoint you are looking for is not found.',
+        ], 404));
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(fn(MethodNotAllowedHttpException $e, Request $request) => response()->json([
+            'message' => sprintf(
+                'The used %s method is not allowed for this endpoint',
+                $request->getMethod()
+            ),
         ], 404));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
