@@ -71,9 +71,9 @@ class NewsApiProvider implements NewsProviderInterface
     protected function http(): PendingRequest
     {
         return Http::baseUrl($this->baseUrl)
+            ->acceptJson()
             ->withHeaders([
                 'X-Api-Key' => $this->apiKey,
-                'Accept' => 'application/json',
             ]);
     }
 }
