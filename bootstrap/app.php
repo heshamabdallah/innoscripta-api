@@ -18,17 +18,33 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(function (Request $request) {
+            if ($request->is('api/*')) {
+                return true;
+            }
+
+            return $request->expectsJson();
+        });
+
         $exceptions->render(fn(NotFoundHttpException $e) => response()->json([
             'message' => 'The endpoint you are looking for is not found.',
         ], 404));
-    })
-    ->withExceptions(function (Exceptions $exceptions): void {
+
         $exceptions->render(fn(MethodNotAllowedHttpException $e, Request $request) => response()->json([
             'message' => sprintf(
                 'The used %s method is not allowed for this endpoint',
-                $request->getMethod()
+                $request->getMethod(),
             ),
         ], 404));
+
+        // Recommended to have a fallback for unexpected errors specially in production
+        $exceptions->render(function (Throwable $e, $request) {
+            if ($request->is('api/*') && ! config('app.debug')) {
+                return response()->json([
+                    'message' => 'There was an unexpected error, please try again later.',
+                ], 500);
+            }
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
