@@ -2,6 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn() => [
+Route::get('/', fn(): array => [
     'message' => 'Welcome to Innoscripta API',
 ]);
