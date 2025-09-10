@@ -44,7 +44,7 @@ class NewsApiOrgProvider implements NewsProviderInterface
      */
     public function getCode(): string
     {
-        return ProviderCode::NEWS_API->value;
+        return ProviderCode::NEWSAPI_ORG->value;
     }
 
     /**

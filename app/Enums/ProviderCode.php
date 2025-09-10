@@ -4,6 +4,6 @@ namespace App\Enums;
 
 enum ProviderCode: string
 {
-    case NEWS_API = 'newsapi';
+    case NEWSAPI_ORG = 'newsapi_org';
     case NY_TIMES = 'nytimes';
 }
