@@ -21,7 +21,7 @@ abstract class NewsArticle extends Model
      */
     public function source(): BelongsTo
     {
-        return $this->belongsTo(NewsSource::class);
+        return $this->belongsTo(NewsSource::class, 'news_source_id');
     }
 
     /**
