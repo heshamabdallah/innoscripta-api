@@ -13,6 +13,8 @@ class NewsSourcesController extends Controller
      */
     public function __invoke()
     {
+        // TODO: add resource for response transformation
+
         return NewsSource::simplePaginate();
     }
 }
