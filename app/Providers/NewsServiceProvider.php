@@ -6,6 +6,7 @@ use App\Contracts\ArticleRepositoryInterface;
 use App\Contracts\SourceRepositoryInterface;
 use App\Repository\ArticleRepository;
 use App\Repository\SourceRepository;
+use App\Services\News\Providers\NewsApiAi\NewsApiAiProvider;
 use App\Services\News\Providers\NewsApiOrg\NewsApiOrgProvider;
 use App\Services\News\Providers\NyTimes\NyTimesProvider;
 use Illuminate\Support\ServiceProvider;
@@ -20,6 +21,7 @@ class NewsServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton('news.providers', fn($app): array => [
+            $app->make(NewsApiAiProvider::class),
             $app->make(NewsApiOrgProvider::class),
             $app->make(NyTimesProvider::class),
         ]);
