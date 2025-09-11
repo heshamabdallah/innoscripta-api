@@ -11,6 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // We might need to specify authors for news providers
+
         Schema::create('news_authors', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
