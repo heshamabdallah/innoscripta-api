@@ -69,23 +69,36 @@ class ArticleAdapter implements NewsArticleInterface
     }
 
     /**
-     * Get the author of the article.
+     * Get the authors of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsAuthorInterface>
      */
-    public function getAuthor(): ?string
+    public function getAuthors(): array
     {
-        return $this->data['authors'][0]['name'] ?? null;
+        return array_map(
+            fn($author) => new AuthorAdapter($author),
+            $this->data['authors'] ?? [],
+        );
     }
 
     /**
-     * Get the category of the article.
+     * Get the categories of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsCategoryInterface>
      */
-    public function getCategory(): ?string
+    public function getCategories(): array
     {
-        return $this->data['dataType'];
+        $category = $this->data['dataType'] ?? null;
+
+        if ($category) {
+            return [
+                new CategoryAdapter([
+                    'name' => $category,
+                ]),
+            ];
+        }
+
+        return [];
     }
 
     /**
