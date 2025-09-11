@@ -22,6 +22,7 @@ class UserWhoAmIResource extends JsonResource
                 'last_name',
                 'email',
             ]),
+            'name' => ucwords($this->first_name . ' ' . $this->last_name),
         ];
     }
 }
