@@ -17,8 +17,6 @@ class NewsArticle extends NewsArticleEntity
         'summary',
         'content',
         'url',
-        'author',
-        'category',
         'published_at',
         'metadata',
         'is_published',
