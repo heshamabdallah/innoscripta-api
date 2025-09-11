@@ -42,18 +42,18 @@ interface NewsArticleInterface
     public function getUrl(): string;
 
     /**
-     * Get the author of the article.
+     * Get the authors of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsAuthorInterface>
      */
-    public function getAuthor(): ?string;
+    public function getAuthors(): array;
 
     /**
-     * Get the category of the article.
+     * Get the categories of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsCategoryInterface>
      */
-    public function getCategory(): ?string;
+    public function getCategories(): array;
 
     /**
      * Get the published date of the article.
