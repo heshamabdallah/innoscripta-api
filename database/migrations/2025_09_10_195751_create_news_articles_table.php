@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('news_articles', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->text('url');
             $table->text('summary')->nullable();
             $table->text('content')->nullable();
-            $table->string('url')->unique();
             $table->string('author')->nullable();
             $table->string('category')->nullable();
             $table->text('avatar_url')->nullable();
