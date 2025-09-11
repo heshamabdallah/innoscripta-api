@@ -38,19 +38,18 @@ class SourceRepository implements SourceRepositoryInterface
     }
 
     /**
-     * Get the IDs of sources by their codes.
+     * Get the IDs mapped by their codes.
      *
      * @param  array<string> $codes
      * @return array<string, int>
      */
-    public function getSourcesIdsByCode(array $codes): array
+    public function getIdsMappedByCode(array $codes): array
     {
-        /** @var \Illuminate\Support\Collection $models */
-        $models = NewsSource::whereIn('code', $codes)
-            ->get(['id', 'code']);
+        // Get unique codes only
+        $codes = array_values(array_unique($codes));
 
-        return $models->mapWithKeys(fn(NewsSource $model): array => [
-            $model->code => $model->getKey(),
-        ])->toArray();
+        return NewsSource::whereIn('code', $codes)
+            ->pluck('id', 'code')
+            ->toArray();
     }
 }
