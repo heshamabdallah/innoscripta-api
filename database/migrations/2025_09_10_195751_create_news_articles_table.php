@@ -17,8 +17,6 @@ return new class extends Migration
             $table->text('url');
             $table->text('summary')->nullable();
             $table->text('content')->nullable();
-            $table->string('author')->nullable();
-            $table->string('category')->nullable();
             $table->text('avatar_url')->nullable();
             $table->json('metadata');
             $table->boolean('is_published')->default(true);
