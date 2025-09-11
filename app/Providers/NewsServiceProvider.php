@@ -3,8 +3,12 @@
 namespace App\Providers;
 
 use App\Contracts\ArticleRepositoryInterface;
+use App\Contracts\AuthorRepositoryInterface;
+use App\Contracts\CategoryRepositoryInterface;
 use App\Contracts\SourceRepositoryInterface;
 use App\Repository\ArticleRepository;
+use App\Repository\AuthorRepository;
+use App\Repository\CategoryRepository;
 use App\Repository\SourceRepository;
 use App\Services\News\Providers\NewsApiAi\NewsApiAiProvider;
 use App\Services\News\Providers\NewsApiOrg\NewsApiOrgProvider;
@@ -27,6 +31,10 @@ class NewsServiceProvider extends ServiceProvider
         ]);
 
         $this->app->singleton(ArticleRepositoryInterface::class, ArticleRepository::class);
+
+        $this->app->singleton(AuthorRepositoryInterface::class, AuthorRepository::class);
+
+        $this->app->singleton(CategoryRepositoryInterface::class, CategoryRepository::class);
 
         $this->app->singleton(SourceRepositoryInterface::class, SourceRepository::class);
     }
