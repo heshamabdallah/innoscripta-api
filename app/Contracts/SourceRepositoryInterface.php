@@ -16,10 +16,10 @@ interface SourceRepositoryInterface
     public function seed(NewsProvider $provider, array $sources): static;
 
     /**
-     * Get the IDs of sources by their codes.
+     * Get the IDs mapped by their codes.
      *
      * @param  array<string> $codes
      * @return array<string, int>
      */
-    public function getSourcesIdsByCode(array $codes): array;
+    public function getIdsMappedByCode(array $codes): array;
 }
