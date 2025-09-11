@@ -3,16 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserNewsPreferencesRequest;
+use Illuminate\Http\Request;
 
 class UserNewsPreferencesController extends Controller
 {
     /**
-     * Process user news preferences.
+     * Display user news preferences.
+     *
+     * @return \Illuminate\Http\Response|array
+     */
+    public function index(Request $request): array
+    {
+        /** @var \App\Models\User $user */
+        $user = $request->user();
+
+        return [
+            'author_ids' => $user->news_authors()->pluck('id'),
+            'category_ids' => $user->news_categories()->pluck('id'),
+            'source_ids' => $user->news_sources()->pluck('id'),
+        ];
+    }
+
+    /**
+     * Store user news preferences.
      *
      * @param  \App\Http\Requests\UserNewsPreferencesRequest $request
      * @return \Illuminate\Http\Response|array
      */
-    public function __invoke(UserNewsPreferencesRequest $request): array
+    public function store(UserNewsPreferencesRequest $request): array
     {
         /** @var \App\Models\User $user */
         $user = $request->user();
