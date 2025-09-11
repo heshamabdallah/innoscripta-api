@@ -7,6 +7,7 @@ use App\Http\Controllers\NewsSourcesController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserNewsArticlesFeedController;
 use App\Http\Controllers\UserNewsPreferencesController;
+use App\Http\Controllers\UserWhoAmIController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', LoginController::class);
@@ -14,6 +15,8 @@ Route::post('/register', RegisterController::class);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('/user')->group(function () {
+        Route::get('/whoami', UserWhoAmIController::class);
+
         Route::prefix('/news')->group(function () {
             Route::get('/preferences', [UserNewsPreferencesController::class, 'index']);
             Route::post('/preferences', [UserNewsPreferencesController::class, 'store']);
