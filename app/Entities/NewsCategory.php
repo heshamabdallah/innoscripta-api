@@ -3,7 +3,7 @@
 namespace App\Entities;
 
 use App\Models\NewsArticle;
-use App\Pivots\NewsArticleAuthor;
+use App\Pivots\NewsArticleCategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -16,6 +16,6 @@ abstract class NewsCategory extends Model
      */
     public function articles(): BelongsToMany
     {
-        return $this->belongsToMany(NewsArticle::class, NewsArticleAuthor::class);
+        return $this->belongsToMany(NewsArticle::class, NewsArticleCategory::class);
     }
 }
