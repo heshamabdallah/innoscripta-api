@@ -30,7 +30,6 @@ class ArticleAdapter implements NewsArticleInterface
 
         $articleId = md5(implode('_', [
             $this->getUrl(),
-            $this->getAuthor(),
             $this->getTitle(),
             $this->getPublishedAt()->getTimestampMs(),
         ]));
@@ -79,23 +78,33 @@ class ArticleAdapter implements NewsArticleInterface
     }
 
     /**
-     * Get the author of the article.
+     * Get the authors of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsAuthorInterface>
      */
-    public function getAuthor(): ?string
+    public function getAuthors(): array
     {
-        return $this->data['author'] ?? null;
+        $author = $this->data['author'] ?? null;
+
+        if ($author) {
+            return [
+                new AuthorAdapter([
+                    'name' => $author,
+                ]),
+            ];
+        }
+
+        return [];
     }
 
     /**
-     * Get the category of the article.
+     * Get the categories of the article.
      *
-     * @return string|null
+     * @return array<\App\Services\News\Contracts\NewsCategoryInterface>
      */
-    public function getCategory(): ?string
+    public function getCategories(): array
     {
-        return null;
+        return [];
     }
 
     /**
