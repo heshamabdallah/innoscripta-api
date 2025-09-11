@@ -20,13 +20,6 @@ class NyTimesProvider implements NewsProviderInterface
     protected string $apiKey;
 
     /**
-     * The API secret for authenticating requests.
-     *
-     * @var string
-     */
-    protected string $apiSecret;
-
-    /**
      * The base URL for the News API.
      *
      * @var string
@@ -41,7 +34,6 @@ class NyTimesProvider implements NewsProviderInterface
     public function __construct()
     {
         $this->apiKey = config('news.nytimes.key');
-        $this->apiSecret = config('news.nytimes.secret');
         $this->baseUrl = config('news.nytimes.base_url');
     }
 
