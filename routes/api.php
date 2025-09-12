@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\NewsAuthorsController;
 use App\Http\Controllers\NewsCategoriesController;
 use App\Http\Controllers\NewsSourcesController;
@@ -14,6 +15,8 @@ Route::post('/login', LoginController::class);
 Route::post('/register', RegisterController::class);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', LogoutController::class);
+
     Route::prefix('/user')->group(function () {
         Route::get('/whoami', UserWhoAmIController::class);
 
