@@ -2,13 +2,18 @@
 
 This project is an API for innoscripta to provide personalized news feed.
 
+## Prerequisites
+
+- Docker
+- Docker Compose
+
 ## Get started
 
 ```shell
 # 1. Copy the env file
 cp .env.example .env
 
-# 2. Dun docker compose
+# 2. Run docker compose
 docker compose up --build
 
 # 3. Generate application key for encryption
@@ -22,6 +27,14 @@ docker compose exec app php artisan db:seed
 
 # 6. Run horizon to execute queues
 docker compose exec app php artisan horizon
+```
+
+> Note: The Docker setup will also automatically copy `.env.example` to `.env` if `.env` does not exist.
+
+## Stopping the application
+
+```shell
+docker compose down
 ```
 
 ## Running services
