@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserNewsCategoryResource;
 use App\Models\NewsCategory;
 
 class NewsCategoriesController extends Controller
@@ -13,8 +14,8 @@ class NewsCategoriesController extends Controller
      */
     public function __invoke()
     {
-        // TODO: add resource for response transformation
+        $categories = NewsCategory::simplePaginate();
 
-        return NewsCategory::simplePaginate();
+        return UserNewsCategoryResource::collection($categories);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserNewsSourceResource;
 use App\Models\NewsSource;
 
 class NewsSourcesController extends Controller
@@ -13,8 +14,8 @@ class NewsSourcesController extends Controller
      */
     public function __invoke()
     {
-        // TODO: add resource for response transformation
+        $sources = NewsSource::simplePaginate();
 
-        return NewsSource::simplePaginate();
+        return UserNewsSourceResource::collection($sources);
     }
 }

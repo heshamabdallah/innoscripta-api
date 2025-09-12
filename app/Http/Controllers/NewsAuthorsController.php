@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserNewsAuthorResource;
 use App\Models\NewsAuthor;
 
 class NewsAuthorsController extends Controller
@@ -13,8 +14,8 @@ class NewsAuthorsController extends Controller
      */
     public function __invoke()
     {
-        // TODO: add resource for response transformation
+        $authors = NewsAuthor::simplePaginate();
 
-        return NewsAuthor::simplePaginate();
+        return UserNewsAuthorResource::collection($authors);
     }
 }
