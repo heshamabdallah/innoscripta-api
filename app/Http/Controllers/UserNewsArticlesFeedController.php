@@ -23,6 +23,8 @@ class UserNewsArticlesFeedController extends Controller
         $categoryIds = $user->news_categories()->pluck('id')->toArray();
         $sourceIds = $user->news_sources()->pluck('id')->toArray();
 
+        $perPage = (int) $request->query('per_page', 15);
+
         $articles = NewsArticle::latest('published_at')
             ->with(['authors', 'categories', 'source'])
             // Load articles that match any of the user's preferences
@@ -39,7 +41,7 @@ class UserNewsArticlesFeedController extends Controller
                     'source',
                     fn($q) => $q->whereIn('id', $sourceIds)
                 )))
-            ->simplePaginate();
+            ->simplePaginate($perPage);
 
         return UserNewsArticleResource::collection($articles);
     }
