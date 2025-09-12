@@ -24,6 +24,15 @@ docker compose exec app php artisan db:seed
 docker compose exec app php artisan horizon
 ```
 
+## Running services
+
+| Service       | Port(s)     | Description                                      |
+|---------------|------------|--------------------------------------------------|
+| Webserver     | 12000      | Nginx web server serving the Laravel app        |
+| MySQL         | 12001      | MariaDB database                                 |
+| phpMyAdmin    | 12002      | Web interface to manage MySQL/MariaDB           |
+| Redis         | 12003      | Redis cache server                               |
+
 ## News fetch
 
 ```shell
