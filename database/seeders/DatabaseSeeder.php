@@ -14,5 +14,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             NewsProvidersSeeder::class,
         ]);
+
+        // Fetch news after seeding providers
+        $this->command->call('news:fetch');
     }
 }
