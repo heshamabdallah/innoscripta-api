@@ -24,6 +24,7 @@ class UserNewsArticlesFeedController extends Controller
         $sourceIds = $user->news_sources()->pluck('id')->toArray();
 
         $perPage = (int) $request->query('per_page', 15);
+        $perPage = max(1, min(200, $perPage));
 
         $articles = NewsArticle::latest('published_at')
             ->with(['authors', 'categories', 'source'])
