@@ -75,17 +75,20 @@ class ArticleAdapter implements NewsArticleInterface
      */
     public function getAuthors(): array
     {
-        $author = $this->data['byline']['original'] ?? null;
+        $authors = $this->data['byline']['original'] ?? '';
 
-        if ($author) {
-            return [
-                new AuthorAdapter([
-                    'name' => $author,
-                ]),
-            ];
-        }
+        $authors = trim(ltrim($authors, 'By '));
 
-        return [];
+        $authors = explode(',', $authors);
+
+        $authors = array_filter($authors, fn($author) => ! empty(trim($author)));
+
+        return array_map(
+            fn(string $author) => new AuthorAdapter([
+                'name' => $author,
+            ]),
+            $authors
+        );
     }
 
     /**
